@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background-color: #eef2f7;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.navbar-brand {
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body background="techdark.jpg">
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand">DigitalElectronicsHub</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="cart.html" class="nav-link">Cart</a></li>
+        <li class="nav-item"><a href="checkout.html" class="nav-link active">Checkout</a></li>
+        <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+        <li class="nav-item"><a href="register.html" class="nav-link">Register</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container my-5">
+<h2 class="text-center text-primary mb-4">Checkout Page</h2>
+
+<div class="row g-4">
+
+
+<div class="col-lg-6">
+<form id="checkoutForm" class="card p-4 shadow-sm">
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">First Name*</label>
+<input type="text" class="form-control" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Last Name*</label>
+<input type="text" class="form-control" required>
+</div>
+
+<div class="col-12 mb-3">
+<label class="form-label">Address*</label>
+<input type="text" class="form-control" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Phone*</label>
+<input type="tel" class="form-control" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Email*</label>
+<input type="email" class="form-control" required>
+</div>
+</div>
+
+<hr>
+
+<h5>Payment Method</h5>
+
+<div class="form-check">
+<input type="radio" name="payment" class="form-check-input" required>
+<label class="form-check-label">Credit Card</label>
+</div>
+
+<div class="form-check">
+<input type="radio" name="payment" class="form-check-input">
+<label class="form-check-label">Debit Card</label>
+</div>
+
+<div class="form-check mb-3">
+<input type="radio" name="payment" class="form-check-input">
+<label class="form-check-label">UPI</label>
+</div>
+
+
+<div class="d-grid">
+<button class="btn btn-primary">Place Order</button>
+</div>
+
+</form>
+</div>
+
+
+<div class="col-lg-6">
+
+<div class="d-flex justify-content-between mb-2">
+<h5 class="text-white">Your Cart</h5>
+<h5 id="cart-count" class="text-white">0</h5>
+</div>
+
+<div class="card p-3 shadow-sm" id="cart-box"></div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let cartBox = document.getElementById("cart-box");
+let total = 0;
+
+
+if(cart.length === 0){
+  cartBox.innerHTML = "<p class='text-muted'>Your cart is empty</p>";
+} else {
+  cart.forEach(item => {
+    let div = document.createElement("div");
+    div.className = "d-flex justify-content-between mb-2";
+
+    div.innerHTML = `
+      <span>${item.name}</span>
+      <span>₹${item.price}</span>
+    `;
+
+    cartBox.appendChild(div);
+    total += Number(item.price);
+  });
+
+  let hr = document.createElement("hr");
+  cartBox.appendChild(hr);
+
+  let totalDiv = document.createElement("div");
+  totalDiv.className = "d-flex justify-content-between fw-bold";
+
+  totalDiv.innerHTML = `
+    <span>Total</span>
+    <span>₹${total}</span>
+  `;
+
+  cartBox.appendChild(totalDiv);
+}
+
+
+document.getElementById("cart-count").innerText = cart.length;
+
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+
+  alert("✅ Order placed successfully!");
+
+  localStorage.removeItem("cart");
+
+  window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>
